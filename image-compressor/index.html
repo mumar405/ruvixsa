@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Image Compressor: Exact KB & Form Photos | Ruvixsa</title>
+<meta name="description" content="Free image compressor in your browser. Hit an exact KB limit, resize form photos and signatures, or batch to one ZIP. Nothing is uploaded.">
+<link rel="canonical" href="https://ruvixsa.com/image-compressor/">
+<meta name="theme-color" content="#070914">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ruvixsa">
+<meta property="og:title" content="Free Image Compressor: Exact KB & Form Photos | Ruvixsa">
+<meta property="og:description" content="Exact KB targets, form photo and signature kits, and batch ZIP. All in your browser, nothing uploaded.">
+<meta property="og:url" content="https://ruvixsa.com/image-compressor/">
+<meta property="og:image" content="https://ruvixsa.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Image Compressor: Exact KB & Form Photos | Ruvixsa">
+<meta name="twitter:description" content="Exact KB targets, form photo and signature kits, and batch ZIP. All in your browser.">
+<meta name="twitter:image" content="https://ruvixsa.com/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://ruvixsa.com/image-compressor/#app","name":"Ruvixsa Image Compressor","url":"https://ruvixsa.com/image-compressor/","description":"Free browser image compressor with exact KB targets, form photo and signature kits, batch ZIP export and a tail-pooled quality score measured at real pixel size.","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web-based)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Ruvixsa","url":"https://ruvixsa.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruvixsa.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://ruvixsa.com/#tools"},{"@type":"ListItem","position":3,"name":"Image Compressor","item":"https://ruvixsa.com/image-compressor/"}]}]}</script>
+<script>try{var d=document.documentElement,t=null;try{t=localStorage.getItem("rvt")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";d.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="image-compressor.css">
+</head>
+<body>
+<header class="rx-h"><div class="rx-in"><a class="rx-logo" href="/"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="rxbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1740"/><stop offset="1" stop-color="#0a2a33"/></linearGradient><linearGradient id="rxlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7cf6"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="18" fill="url(#rxbg)" stroke="#2c3158"/><path d="M22 47V17h11a9.5 9.5 0 0 1 0 19H22" stroke="#fff" stroke-width="6"/><path d="M34 37l11 11" stroke="url(#rxlg)" stroke-width="6"/><path d="M47 14l1.6 3.9L52.5 19.5l-3.9 1.6L47 25l-1.6-3.9L41.5 19.5l3.9-1.6z" fill="#2dd4bf"/></svg>Ruvixsa</a><div class="rx-links"><a href="/#tools">Tools</a><a href="/#about">About</a><button id="rxtg" type="button" aria-label="Switch between light and dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header>
+
+<main class="tool-wrap">
+<header class="hero"><span class="badge">FREE PUBLIC TOOL</span><h1>Free Image <em>Compressor</em></h1><p>Shrink JPG, PNG and WEBP in your browser. Hit an exact KB limit, prepare form photos and signatures, or compress a whole batch into one ZIP. Your images are never uploaded.</p>
+<nav class="jump"><a href="#single"><i></i>Single image</a><a href="#formkit"><i></i>Form photo &amp; signature</a><a href="#batch"><i></i>Batch &amp; ZIP</a></nav>
+</header>
+
+<div class="ic" id="single"><div class="ic-card">
+<div class="ic-drop" id="icDrop"><input type="file" class="ic-file" id="icFile" accept="image/jpeg,image/jpg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-label="Choose an image to compress"><strong>Drop your image here or tap to choose</strong><span>JPG, PNG or WEBP, up to 10 MB. Your image stays in your browser.</span></div>
+<div class="ic-next" id="icNext">After you choose an image you get <b>quality presets</b>, an exact <b>Target size</b> mode, a <b>tail-pooled quality score with a damage map</b>, and a <b>zoom comparison with a draggable divider</b>.</div>
+<div class="ic-err" id="icError" role="alert" hidden></div>
+<div class="ic-work" id="icWork" hidden>
+<div class="ic-bar" id="icBar">
+<div><label for="icQuality">Quality<span class="ic-qv" id="icQv">70%</span></label><input type="range" id="icQuality" min="10" max="100" value="70"><div class="iq-presets" role="group" aria-label="Quality presets"><button type="button" class="iq-p" data-q="30" aria-pressed="false">30</button><button type="button" class="iq-p" data-q="50" aria-pressed="false">50</button><button type="button" class="iq-p" data-q="70" aria-pressed="true">70</button><button type="button" class="iq-p" data-q="85" aria-pressed="false">85</button><button type="button" class="iq-p" data-q="100" aria-pressed="false">100</button></div></div>
+<div><span class="ic-lbl">Format</span><div class="ic-fmts" role="group" aria-label="Output format"><button type="button" class="ic-fmt" data-format="image/jpeg" aria-pressed="true">JPG</button><button type="button" class="ic-fmt" data-format="image/webp" aria-pressed="false">WEBP</button><button type="button" class="ic-fmt" data-format="image/png" aria-pressed="false">PNG</button></div></div>
+<div><label for="icMax">Maximum width</label><select id="icMax"><option value="0">Original size</option><option value="2560">2560 px</option><option value="1920">1920 px</option><option value="1200">1200 px</option><option value="800">800 px</option><option value="600">600 px</option></select><input class="ic-cw" type="number" id="icCustomW" min="16" max="12000" step="1" placeholder="Custom px (overrides)" aria-label="Custom maximum width in pixels" inputmode="numeric"></div>
+<div class="ic-reset-wrap"><button type="button" class="ic-btn" id="icReset">New image</button></div>
+</div>
+
+<div class="tk" id="tkBox">
+  <div class="tk-head">
+    <div><p class="tk-title">How should the size be decided?</p><p class="tk-sub">Quality mode uses the slider above. Target size searches for the best quality that still fits your limit.</p></div>
+    <div class="tk-seg" role="group" aria-label="Sizing mode"><button type="button" id="tkModeQ" aria-pressed="true">By quality</button><button type="button" id="tkModeT" aria-pressed="false">Target size</button></div>
+  </div>
+  <div class="tk-grid">
+    <div class="tk-f"><label for="tkVal">Target file size</label><div class="tk-two"><input class="tk-in" type="number" id="tkVal" min="1" max="10240" step="1" value="100" inputmode="numeric"><select class="tk-sel" id="tkUnit" aria-label="Target unit"><option value="KB">KB</option><option value="MB">MB</option></select></div></div>
+    <div class="tk-f"><label for="tkFmt">Preferred format</label><select class="tk-sel" id="tkFmt"><option value="auto">Auto (best fit)</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option><option value="image/png">PNG</option></select></div>
+    <div class="tk-f"><label for="tkMinW">Smallest width allowed</label><select class="tk-sel" id="tkMinW"><option value="1600">1600 px</option><option value="1200">1200 px</option><option value="800" selected>800 px</option><option value="640">640 px</option><option value="480">480 px</option><option value="320">320 px</option></select></div>
+    <div class="tk-f"><span class="tk-lbl">Run</span><button type="button" class="tk-go" id="tkGo" style="width:100%">Find best quality</button></div>
+  </div>
+  <div class="tk-presets" role="group" aria-label="Target size presets"><button type="button" class="tk-p" data-kb="20" aria-pressed="false">20 KB</button><button type="button" class="tk-p" data-kb="50" aria-pressed="false">50 KB</button><button type="button" class="tk-p" data-kb="100" aria-pressed="true">100 KB</button><button type="button" class="tk-p" data-kb="200" aria-pressed="false">200 KB</button><button type="button" class="tk-p" data-kb="500" aria-pressed="false">500 KB</button><button type="button" class="tk-p" data-kb="1024" aria-pressed="false">1 MB</button></div>
+  <div class="tk-row">
+    <label class="tk-chk"><input type="checkbox" id="tkResize" checked> Allow reducing width</label>
+    <label class="tk-chk"><input type="checkbox" id="tkKeepAlpha" checked> Protect transparency</label>
+    <div class="tk-qmin"><label for="tkQmin">Minimum quality</label><input type="range" id="tkQmin" min="10" max="90" step="5" value="35"><span class="tk-qv" id="tkQminV">35%</span></div>
+  </div>
+  <div class="tk-prog" id="tkProg" hidden><i id="tkProgBar"></i></div>
+  <div class="tk-out" id="tkOut" role="status" aria-live="polite"></div>
+  <div class="tk-meta" id="tkMeta"></div>
+  <div class="tk-caps" id="tkCaps"></div>
+</div>
+
+<div class="tk-lock" id="tkLock" hidden>Target size mode is driving the output, so the quality slider, format buttons and width controls are locked. Switch back to <b>By quality</b> to use them again.</div>
+
+<div class="ic-grid">
+<div class="ic-pane"><h3>Original <em id="icOrigFmt">-</em></h3><div class="ic-view"><img id="icOrigImg" alt="Original image preview"></div><div class="ic-stats"><span>Size: <b id="icOrigSize">-</b></span><span>Dimensions: <b id="icOrigDim">-</b></span></div></div>
+<div class="ic-pane"><h3>Compressed <em id="icCompFmt">-</em></h3><div class="ic-view"><img id="icCompImg" alt="Compressed image preview"></div><div class="ic-stats"><span>Size: <b id="icCompSize">-</b></span><span>Dimensions: <b id="icCompDim">-</b></span></div></div>
+</div>
+
+<div class="qs" id="qsBox">
+  <div class="qs-main">
+    <div>
+      <div class="qs-top">
+        <div class="qs-num" id="qsNum">–<small>/100</small></div>
+        <div class="qs-lab" id="qsLab">Measuring…</div>
+        <div class="qs-tag" id="qsTag">WORST 10%</div>
+      </div>
+      <p class="qs-desc" id="qsDesc">Measured at one-to-one pixel scale, then averaged over the most damaged slice of the picture.</p>
+      <div class="qs-alert" id="qsAlert"></div>
+      <div class="qs-bar"><i id="qsBar"></i><u id="qsMark" style="left:90%"></u></div>
+      <div class="qs-scale"><span>0 damaged</span><span>75 fair</span><span>92 good</span><span>100 identical</span></div>
+      <div class="qs-hist" id="qsHist" aria-hidden="true"></div>
+      <div class="qs-histlbl"><span>0</span><span>where the windows landed</span><span>100</span></div>
+      <div class="qs-chips" id="qsChips"></div>
+      <div class="qs-progress" id="qsProg" hidden><i id="qsProgBar"></i></div>
+    </div>
+    <div class="qs-heatwrap">
+      <div class="qs-heatlbl"><span>DAMAGE MAP</span><em id="qsHeatHint">worst area</em></div>
+      <div class="qs-heat" id="qsHeat" tabindex="0" role="button" aria-label="Damage map. Click to inspect that spot, or press Enter for the worst area."><canvas id="qsHeatCv"></canvas></div>
+      <div class="qs-legend"><span>clean</span><i></i><span>damaged</span></div>
+    </div>
+  </div>
+  <div class="qs-ctl">
+    <div class="qs-seg" role="group" aria-label="Score pooling">
+      <button type="button" id="qsPoolTail" aria-pressed="true">Tail</button>
+      <button type="button" id="qsPoolMean" aria-pressed="false">Average</button>
+      <button type="button" id="qsPoolWorst" aria-pressed="false">Worst</button>
+    </div>
+    <div class="qs-sl vio"><label for="qsDepth">Tail depth</label><input type="range" id="qsDepth" min="2" max="50" step="1" value="10"><b id="qsDepthV">10%</b></div>
+    <div class="qs-sl"><label for="qsThr">Safe line</label><input type="range" id="qsThr" min="80" max="99" step="1" value="90"><b id="qsThrV">90</b></div>
+    <button type="button" class="qs-mini" id="qsWorst">Go to worst</button>
+    <button type="button" class="qs-mini" id="qsCopy">Copy report</button>
+    <button type="button" class="qs-mini" id="qsDefaults">Defaults</button>
+  </div>
+  <p class="qs-note" id="qsNote"></p>
+</div>
+
+<div class="ic-sum"><div><div class="big" id="icSavings">-</div><div class="sub" id="icSavingsSub"></div></div><div class="ic-sumacts"><a class="ic-jump" href="#izBox">&#128269; Zoom &amp; compare</a><a class="ic-btn primary" id="icDownload" download="compressed-image.jpg" aria-disabled="true">Download compressed image</a></div></div>
+<div class="ic-note" id="icNote" hidden></div>
+
+<div class="iz" id="izBox">
+  <div class="iz-top">
+    <div><h3 class="iz-h">Inspect the quality</h3><p class="iz-p">The small previews above hide compression damage. Zoom to real pixels here, drag the picture to move around, and drag the green <b>DRAG</b> handle to compare the same spot in both versions.</p></div>
+    <a class="iz-back" href="#icBar">&uarr; Back to quality</a>
+  </div>
+  <div class="iz-bar">
+    <div class="iz-seg" role="group" aria-label="Comparison mode"><button type="button" id="izModeSlider" aria-pressed="true">Slider</button><button type="button" id="izModeSplit" aria-pressed="false">Side by side</button></div>
+    <div class="iz-seg" role="group" aria-label="Zoom presets"><button type="button" id="izFit">Fit</button><button type="button" id="izZ100">100%</button><button type="button" id="izZ200">200%</button><button type="button" id="izZ400">400%</button></div>
+    <div class="iz-zoom"><label for="izZoom">Zoom</label><input type="range" id="izZoom" min="2" max="800" step="1" value="100"><span class="iz-zv" id="izZv">100%</span></div>
+  </div>
+  <div class="iz-row2">
+    <div class="iz-split" id="izSplitWrap"><label for="izSplit">Divider</label><input type="range" id="izSplit" min="0" max="100" step="1" value="50"><span class="iz-sv" id="izSv">50%</span></div>
+    <span class="iz-lbl">Background</span>
+    <select class="iz-sel" id="izBg" aria-label="Viewer background"><option value="checker">Checkerboard</option><option value="white">White</option><option value="dark">Dark</option></select>
+    <button type="button" class="iz-mini" id="izCenter">Centre divider</button>
+    <button type="button" class="iz-mini" id="izReset">Reset view</button>
+  </div>
+  <div class="iz-stage" id="izStage" data-bg="checker" tabindex="0" role="img" aria-label="Zoomed comparison of the original and compressed image. Drag to move, arrow keys to pan.">
+    <canvas id="izB"></canvas><canvas id="izA"></canvas>
+    <div class="iz-div pulse" id="izDiv" role="separator" aria-label="Comparison divider"><span class="iz-grip">&#8596;</span></div>
+    <span class="iz-tag l">Original</span><span class="iz-tag r">Compressed</span>
+    <div class="iz-empty" id="izEmpty">Choose an image above to start comparing.</div>
+  </div>
+  <div class="iz-warn" id="izWarn" hidden></div>
+  <p class="iz-hint">Drag the picture to move. Scroll wheel to zoom. Arrow keys pan, <b>+</b> and <b>-</b> zoom, <b>0</b> fits, <b>1</b> goes to 100%. At 100% and above one screen pixel shows one image pixel, so blocky edges and lost detail become visible.</p>
+</div>
+</div></div></div>
+
+<div class="ic" id="formkit"><div class="ic-card">
+  <div class="fp-head">
+    <div><h2>Form photo &amp; signature</h2><p>Prepare both files a portal asks for: exact pixel dimensions, exact KB ceiling, and a matching signature strip. Pick a kit, drop your files, and see each result appear below its slot.</p></div>
+  </div>
+  <p class="fp-note"><b>These kits are starting points, not official rules.</b> Every exam board, passport office and visa portal sets its own limits. Read the form you are filling in, then type its exact numbers here — the fields stay fully editable.</p>
+
+  <div class="fp-kits" role="group" aria-label="Form kits">
+    <button type="button" class="fp-kit" data-kit="exam" aria-pressed="true">Exam / job form</button>
+    <button type="button" class="fp-kit" data-kit="passport" aria-pressed="false">Passport style</button>
+    <button type="button" class="fp-kit" data-kit="visa" aria-pressed="false">Visa style</button>
+    <button type="button" class="fp-kit" data-kit="tiny" aria-pressed="false">Very small upload</button>
+    <button type="button" class="fp-kit" data-kit="web" aria-pressed="false">Web profile</button>
+    <button type="button" class="fp-kit" data-kit="custom" aria-pressed="false">Custom</button>
+  </div>
+
+  <div class="fp-slots">
+    <div class="fp-slot">
+      <h3>Photograph <span id="fpPhotoTag">413 × 531 px</span></h3>
+      <div class="fp-drop" id="fpPhotoDrop"><input type="file" id="fpPhotoFile" accept="image/*" aria-label="Upload photograph"><strong>Drop or choose a photo</strong><span>JPG, PNG or WEBP · up to 10 MB</span></div>
+      <div class="fp-view" id="fpPhotoView">
+        <img id="fpPhotoImg" alt="Prepared photograph preview">
+        <span class="fp-ph" id="fpPhotoPh">Preparing…</span>
+        <button type="button" class="fp-zoom" id="fpPhotoZoom">View large</button>
+      </div>
+      <div class="fp-bar"><span>Result</span><b id="fpPhotoMeta">—</b></div>
+      <div class="fp-fields">
+        <div><label for="fpPW">Width px</label><input type="number" id="fpPW" value="413" min="16" max="4000" inputmode="numeric"></div>
+        <div><label for="fpPH">Height px</label><input type="number" id="fpPH" value="531" min="16" max="4000" inputmode="numeric"></div>
+        <div><label for="fpPK">Max KB</label><input type="number" id="fpPK" value="50" min="2" max="10240" inputmode="numeric"></div>
+        <div><label for="fpPF">Format</label><select id="fpPF"><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option><option value="image/png">PNG</option></select></div>
+      </div>
+      <div class="fp-res" id="fpPhotoRes">No photo yet.</div>
+      <div class="fp-acts"><button type="button" class="fp-mini" id="fpPhotoDl" disabled>Download photo</button><button type="button" class="fp-mini" id="fpPhotoRe" disabled>Re-apply</button><button type="button" class="fp-mini" id="fpPhotoClr" disabled>Clear</button></div>
+    </div>
+
+    <div class="fp-slot">
+      <h3>Signature <span id="fpSigTag">300 × 80 px</span></h3>
+      <div class="fp-drop" id="fpSigDrop"><input type="file" id="fpSigFile" accept="image/*" aria-label="Upload signature"><strong>Drop or choose a signature</strong><span>A clean scan on white works best</span></div>
+      <div class="fp-view" id="fpSigView">
+        <img id="fpSigImg" alt="Prepared signature preview">
+        <span class="fp-ph" id="fpSigPh">Preparing…</span>
+        <button type="button" class="fp-zoom" id="fpSigZoom">View large</button>
+      </div>
+      <div class="fp-bar"><span>Result</span><b id="fpSigMeta">—</b></div>
+      <div class="fp-fields">
+        <div><label for="fpSW">Width px</label><input type="number" id="fpSW" value="300" min="16" max="4000" inputmode="numeric"></div>
+        <div><label for="fpSH">Height px</label><input type="number" id="fpSH" value="80" min="16" max="4000" inputmode="numeric"></div>
+        <div><label for="fpSK">Max KB</label><input type="number" id="fpSK" value="20" min="2" max="10240" inputmode="numeric"></div>
+        <div><label for="fpSF">Format</label><select id="fpSF"><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option><option value="image/png">PNG</option></select></div>
+      </div>
+      <div class="fp-res" id="fpSigRes">No signature yet.</div>
+      <div class="fp-acts"><button type="button" class="fp-mini" id="fpSigDl" disabled>Download signature</button><button type="button" class="fp-mini" id="fpSigRe" disabled>Re-apply</button><button type="button" class="fp-mini" id="fpSigClr" disabled>Clear</button></div>
+    </div>
+  </div>
+
+  <div class="fp-global">
+    <div class="fp-ggrid">
+      <div><label for="fpFit">How to fill the frame</label><select id="fpFit"><option value="crop">Crop to fill</option><option value="pad">Fit with padding</option></select></div>
+      <div><label for="fpDpi">Print resolution</label><select id="fpDpi"><option value="300">300 dpi</option><option value="150">150 dpi</option><option value="96">96 dpi</option></select></div>
+      <div><label for="fpMmW">Width in mm</label><input type="number" id="fpMmW" value="35" min="5" max="300" step="0.5"></div>
+      <div><label for="fpMmH">Height in mm</label><input type="number" id="fpMmH" value="45" min="5" max="300" step="0.5"></div>
+      <div><label for="fpBg">Padding / flatten colour</label><input type="color" id="fpBg" value="#ffffff"></div>
+      <div><label for="fpQmin">Minimum quality</label><select id="fpQmin"><option value="20">20%</option><option value="35" selected>35%</option><option value="50">50%</option><option value="65">65%</option></select></div>
+      <div><label for="fpName">File name prefix</label><input type="text" id="fpName" value="application" autocomplete="off"></div>
+      <div><label for="fpShrink">If KB cannot be met</label><select id="fpShrink"><option value="keep">Keep exact dimensions</option><option value="shrink">Allow smaller pixels</option></select></div>
+    </div>
+    <div class="fp-row">
+      <label class="tk-chk"><input type="checkbox" id="fpMmSync" checked> mm fields drive the photo pixels</label>
+      <label class="tk-chk"><input type="checkbox" id="fpAuto" checked> Re-run when a setting changes</label>
+    </div>
+    <div class="fp-run">
+      <button type="button" class="fp-go" id="fpRun">Prepare both files</button>
+      <button type="button" class="ic-btn" id="fpZip" disabled>Download both as ZIP</button>
+      <button type="button" class="ic-btn" id="fpReset">Reset kit</button>
+    </div>
+    <div class="fp-out" id="fpOut" role="status" aria-live="polite"></div>
+  </div>
+</div></div>
+
+<div class="ic" id="batch"><div class="ic-card">
+  <div class="bt-head">
+    <div><h2>Batch compress &amp; ZIP</h2><p>Drop up to 30 images, apply one rule to all of them, and take a single ZIP. Every row shows the original beside the result, so you can see what happened rather than take a number on trust.</p></div>
+  </div>
+  <div class="bt-drop" id="btDrop"><input type="file" id="btFile" accept="image/jpeg,image/jpg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple aria-label="Choose images for batch compression"><strong>Drop images here or tap to choose several</strong><span>JPG, PNG or WEBP · up to 10 MB each · 30 files per run</span></div>
+
+  <div class="bt-ctl">
+    <div class="bt-grid">
+      <div><label for="btMode">Rule</label><select id="btMode"><option value="target">Target KB per file</option><option value="quality">Fixed quality</option></select></div>
+      <div><label for="btKb">Target KB</label><input type="number" id="btKb" value="150" min="2" max="10240" inputmode="numeric"></div>
+      <div><label for="btFmt">Format</label><select id="btFmt"><option value="auto">Auto (best fit)</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option><option value="image/png">PNG</option><option value="keep">Keep each original</option></select></div>
+      <div><label for="btMaxW">Maximum width</label><input type="number" id="btMaxW" value="1600" min="16" max="12000" inputmode="numeric"></div>
+    </div>
+    <div class="bt-row">
+      <div class="bt-slider"><label for="btQ">Quality floor</label><input type="range" id="btQ" min="10" max="90" step="5" value="35"><b id="btQv">35%</b></div>
+      <label class="tk-chk"><input type="checkbox" id="btResize" checked> Allow reducing width</label>
+      <label class="tk-chk"><input type="checkbox" id="btAlpha" checked> Protect transparency</label>
+      <label class="tk-chk"><input type="checkbox" id="btSkip" checked> Skip files already smaller</label>
+    </div>
+    <div class="bt-row">
+      <button type="button" class="fp-go" id="btRun" disabled>Compress all</button>
+      <button type="button" class="ic-btn" id="btStop" disabled>Stop</button>
+      <button type="button" class="ic-btn" id="btZip" disabled>Download ZIP</button>
+      <button type="button" class="ic-btn" id="btRetry" disabled>Retry missed</button>
+      <button type="button" class="ic-btn" id="btClear" disabled>Clear list</button>
+    </div>
+    <div class="bt-prog" id="btProg" hidden><i id="btProgBar"></i></div>
+    <div class="bt-out" id="btOut" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="bt-toolbar">
+    <input class="bt-search" type="search" id="btSearch" placeholder="Filter by file name…" aria-label="Filter batch files">
+    <select class="tk-sel" id="btSort" style="width:auto" aria-label="Sort batch files"><option value="added">Order added</option><option value="name">Name A–Z</option><option value="big">Largest saving</option><option value="miss">Missed first</option></select>
+    <select class="tk-sel" id="btFilter" style="width:auto" aria-label="Filter by result"><option value="all">All rows</option><option value="done">Fitted</option><option value="miss">Missed</option><option value="wait">Waiting</option></select>
+  </div>
+
+  <ul class="bt-list" id="btList"></ul>
+  <div class="bt-empty" id="btEmpty">Nothing queued yet. Drop a few images above and they will appear here with live before-and-after thumbnails.</div>
+
+  <div class="bt-tot">
+    <div><b id="btTFiles">0</b><span>FILES</span></div>
+    <div><b id="btTBefore">0 KB</b><span>BEFORE</span></div>
+    <div><b id="btTAfter">0 KB</b><span>AFTER</span></div>
+    <div class="g"><b id="btTSaved">0%</b><span>SAVED</span></div>
+  </div>
+</div></div>
+
+<section class="seo" aria-label="About this tool">
+<div class="seo-card"><h2>What is image compression?</h2><p>Image compression makes an image file smaller. Smaller files use less storage, are easier to share and help pages load faster. Compression can remove some detail, so it is worth checking the result before you use it.</p><p>This tool compresses in your browser. You see the original and the compressed image side by side, with the size saved, and you can change the quality, the format and the maximum width until you are happy.</p></div>
+<div class="seo-card"><h2>How to use the image compressor</h2><ol><li><b>Choose an image</b> (JPG, PNG or WEBP, up to 10 MB).</li><li><b>Look at the result.</b> The image is compressed straight away and shown next to the original.</li><li><b>Adjust it.</b> Use the quality presets or the slider, pick a format, or type an exact maximum width.</li><li><b>Or set a limit.</b> Switch to Target size, type a limit such as 100 KB, and let the tool find the best quality that fits.</li><li><b>Read the score.</b> The headline averages the most damaged slice of the picture, so it falls when the parts you look at are hurt.</li><li><b>Check it up close.</b> Click the damage map, or press Zoom &amp; compare, and drag the divider across that spot.</li><li><b>Download.</b> One file, a form pair, or a whole batch as a ZIP.</li></ol></div>
+<div class="seo-card"><h2>Compress to an exact KB limit</h2><p>Upload forms rarely ask for a quality number. They ask for a file under 20 KB, 50 KB or 100 KB. Target size mode works backwards from that limit: it encodes the image at several quality levels, keeps the highest quality that still fits, and only reduces the width if quality alone cannot get there.</p><p>You stay in control of the trade-off. Set the smallest width you will accept, set a minimum quality so the tool never destroys the picture to win a few kilobytes, and decide whether transparency must be protected. If the limit is impossible with those rules, the tool reports the smallest file it actually produced instead of quietly handing you something larger.</p></div>
+<div class="seo-card"><h2>Form photos and signatures</h2><p>Exam boards, job portals, passport offices and visa systems usually want two files: a photograph and a signature strip, each with its own pixel size and its own weight ceiling. The form kit prepares both at once so they match, shows each finished file under its own slot, and packages them into one ZIP named after your application.</p><p>Choose whether the picture is cropped to fill the frame or fitted with padding, set the print resolution, and let the millimetre fields drive the pixel dimensions. Press View large on either preview to compare it against the file you uploaded. The kits shipped here are common starting points rather than official specifications, so read your form and type its exact numbers before you upload anything.</p></div>
+<div class="seo-card"><h2>Batch compression and ZIP</h2><p>Drop a folder worth of images and apply one rule to all of them: a KB ceiling per file, or a fixed quality. Every row carries the original thumbnail beside the compressed one, so a single stubborn photograph cannot hide behind an average. Rows that miss the target stay visible and can be retried with looser rules.</p><p>The ZIP is assembled in your browser from the finished files. Nothing is uploaded, and the archive contains exactly what the list shows.</p></div>
+<div class="seo-card"><h2>Why the headline comes from the worst slice</h2><p>Three separate effects flatter a bad file, and each one has to be removed before a score means anything.</p><p><b>Scale.</b> A photograph squeezed into a 300 pixel thumbnail looks clean because the damage is smaller than one screen pixel. This tool measures at one-to-one pixel scale instead, walking the picture in bands.</p><p><b>Contrast masking.</b> Structural similarity already scores busy texture generously, because noise hides inside detail. Weighting the result by how much detail a region carries therefore pushes the number <em>up</em>, not down.</p><p><b>Averaging.</b> Most of a photograph is sky, wall, skin or blur. Even a ruinous setting leaves those regions close to perfect, so the mean stays in the high nineties while a signature or a face falls apart.</p><p>What survives all three is tail pooling: sort every measured window by score and average the worst slice. The depth of the slice is yours to set, from the worst 2% for a strict check to the worst 50% for a gentle overview, and the plain mean and worst single region stay on screen so nothing is hidden.</p><p>This score is Ruvixsa's own estimate. It is not an industry standard and has not been checked against human ratings, so treat it as a guide and look at the image yourself.</p></div>
+<div class="seo-card"><h2>JPG, PNG or WEBP?</h2><div class="tw"><table><thead><tr><th>Format</th><th>Best for</th><th>Transparency</th></tr></thead><tbody><tr><td>JPG</td><td>Photos. Small files, with some loss of detail.</td><td>No</td></tr><tr><td>WEBP</td><td>Web images. Often smaller than JPG, but not every browser can create it.</td><td>Yes</td></tr><tr><td>PNG</td><td>Logos, screenshots and graphics. Lossless, so the file can be large.</td><td>Yes</td></tr></tbody></table></div></div>
+<div class="seo-card"><h2>Tips for smaller images</h2><ul><li>Reduce the width first. An image shown at 800 px wide does not need 4000 px.</li><li>Use JPG or WEBP for photos.</li><li>Try quality 70 to 85, then check the preview for blur or blocky areas.</li><li>Keep your original file. Compressing again and again lowers quality each time.</li></ul></div>
+<div class="seo-card"><h2>Frequently asked questions</h2>
+<details class="seo-q"><summary>Is my image uploaded to a server?</summary><p>No. Every image is processed in your browser and is never sent to Ruvixsa. Your images are not saved, and when you close the page they are gone. Only your theme and the last tab you used are remembered in your browser.</p></details>
+<details class="seo-q"><summary>Can I compress an image to an exact size like 100 KB?</summary><p>Yes. Switch to Target size, type the limit, and the tool searches quality settings until the file fits. If the target cannot be reached with your rules it reports the smallest size it managed instead of pretending it worked.</p></details>
+<details class="seo-q"><summary>Why is the score pooled from the worst regions?</summary><p>Because averages hide damage twice over. Structural similarity already gives textured areas a high score through contrast masking, so weighting by detail pushes the number up rather than down. The headline therefore averages the worst slice of the picture, and reports the plain mean and worst region beside it.</p></details>
+<details class="seo-q"><summary>Where do the form and batch previews appear?</summary><p>Each form slot shows its finished file directly under the upload area, on a checkerboard so transparency is visible, with the size and dimensions beside it. Batch rows carry the original thumbnail and the compressed thumbnail side by side. Press View large on any of them for a full before-and-after comparison.</p></details>
+<details class="seo-q"><summary>What does tail depth change?</summary><p>How much of the picture the headline is built from. At 10% it averages the worst tenth of the measured windows. Drop to 2% to judge the single worst area for print or text, or raise to 50% for a forgiving overview. It updates instantly because the full distribution is kept.</p></details>
+<details class="seo-q"><summary>Are the form presets official requirements?</summary><p>No. They are common starting points for exam, job, passport and visa forms. Every portal has its own rules, so always confirm the exact size and dimensions on the form itself before uploading.</p></details>
+<details class="seo-q"><summary>How many files can I compress at once?</summary><p>Up to 30 in a single batch run, each up to 10 MB. The ZIP is built in your browser from the finished files.</p></details>
+<details class="seo-q"><summary>Which format gives the smallest file?</summary><p>For photos, JPG or WEBP usually give a smaller file than PNG. PNG is lossless and best for logos, screenshots and images with transparency, but the file can be larger. WEBP is often smaller than JPG, but some browsers cannot create it.</p></details>
+<details class="seo-q"><summary>Why did my PNG get bigger, or not smaller?</summary><p>PNG is lossless, so the quality slider does not change a PNG file. To make the file smaller, choose JPG or WEBP, or reduce the maximum width.</p></details>
+<details class="seo-q"><summary>Does it keep transparent areas?</summary><p>PNG and WEBP keep transparency. JPG cannot, so transparent areas become white. Leave Protect transparency on and the tool avoids JPG for images that actually contain transparent pixels.</p></details>
+<details class="seo-q"><summary>Why did I get a different format than I chose?</summary><p>Some browsers, notably Safari, have no WEBP encoder and silently return a PNG that can be far larger than the original. This tool detects that and falls back to a smaller JPG, and tells you when it does.</p></details>
+<details class="seo-q"><summary>Does it change the size of my image?</summary><p>Only if you pick a smaller maximum width, type a custom width, or let Target size reduce the width. Otherwise the width and height stay the same. Because the image is drawn again, camera and location metadata are not kept in the new file.</p></details>
+</div>
+</section>
+</main>
+
+<footer class="rx-f"><div class="rx-in2"><div class="rx-fg"><div class="rx-fb"><strong>Ruvixsa</strong><p>Free web tools for smarter optimization.</p></div><div class="rx-fc"><p class="rx-fh">Tools</p><a href="/schema-generator/">Schema Generator</a><a href="/qr-code-generator/">QR Code Generator</a><a href="/meta-tag-generator/">SEO Meta Tag Generator</a><a href="/open-graph-generator/">Open Graph Generator</a><a href="/keyword-density-checker/">Keyword Density Checker</a><a href="/crawl-index-control/">Crawl &amp; Index Control</a><a href="/code-minifier/">Code Minifier</a><a href="/password-generator/">Password Generator</a></div><div class="rx-fc"><p class="rx-fh">Explore</p><a href="https://digitalearnhubfast.blogspot.com" target="_blank" rel="noopener">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div><div class="rx-fc"><p class="rx-fh">Legal</p><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a></div></div><div class="rx-fl">© 2026 Ruvixsa. Free web tools.</div></div></footer>
+
+<div class="pv" id="pvModal" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+  <div class="pv-scrim" id="pvScrim"></div>
+  <div class="pv-card">
+    <div class="pv-head"><h3 id="pvTitle">Preview</h3><button type="button" class="bt-x" id="pvClose" aria-label="Close preview">✕</button></div>
+    <div class="pv-body">
+      <div class="pv-pane"><h4>Before <b id="pvBeforeMeta">—</b></h4><div class="pv-frame"><img id="pvBefore" alt="Original"><span id="pvBeforePh" hidden>Not available</span></div></div>
+      <div class="pv-pane"><h4>After <b id="pvAfterMeta">—</b></h4><div class="pv-frame"><img id="pvAfter" alt="Result"><span id="pvAfterPh" hidden>Not ready yet</span></div></div>
+    </div>
+    <div class="pv-foot"><button type="button" class="ic-btn" id="pvCloseB">Close</button><a class="ic-btn primary" id="pvDl" download aria-disabled="true">Download result</a></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastUndo" hidden>Undo</button></div>
+
+<script defer src="ic-core.js"></script>
+<script defer src="ic-util.js"></script>
+<script defer src="ic-ui.js"></script>
+<script defer src="ic-target.js"></script>
+<script defer src="ic-score.js"></script>
+<script defer src="ic-zoom.js"></script>
+<script defer src="ic-form.js"></script>
+<script defer src="ic-batch.js"></script>
+<script defer src="tabs.js"></script>
+</body>
+</html>
