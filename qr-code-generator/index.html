@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- TEMPORARY: remove the next line when you are ready for Google to index this page -->
-<meta name="robots" content="noindex, nofollow">
 <title>Free QR Code Generator with Logo and WiFi | Ruvixsa</title>
 <meta name="description" content="Free QR code generator for links, text, WiFi, WhatsApp, email, SMS and contact cards. Add your logo, choose a color and download a 1024 px PNG.">
 <link rel="canonical" href="https://ruvixsa.com/qr-code-generator/">
@@ -396,8 +394,30 @@ html[data-theme="light"] #rxtg .sun{display:none}
 <div class="seo-card"><h2>Frequently asked questions</h2><details class="seo-q"><summary>Is this QR code generator free?</summary><p>Yes. It is free to use, with no sign-up. The QR code is made in your browser and what you type is not uploaded to a server.</p></details><details class="seo-q"><summary>Do these QR codes expire?</summary><p>No. The QR codes made here are static: the information is stored inside the image itself, so they do not expire and nothing is tracked. If you change your link later, you will need a new QR code, unless the link itself redirects.</p></details><details class="seo-q"><summary>Can I add my logo to the QR code?</summary><p>Yes. Choose a PNG, JPG or SVG up to 2 MB. The logo is placed in the centre and covers about 20 percent of the width. The tool uses the highest error correction level to keep the code readable, but you should always scan it with your phone before printing.</p></details><details class="seo-q"><summary>What size is the downloaded file?</summary><p>You get a PNG of 1024 by 1024 pixels, which is enough for most print and screen uses. The preview on the page is smaller.</p></details><details class="seo-q"><summary>Which colors scan best?</summary><p>Dark colors on the white background scan best. Very light colors are hard for phone cameras to read, so the tool warns you when the color is too light.</p></details><details class="seo-q"><summary>How much text can a QR code hold?</summary><p>About 2,300 letters of plain English text, and about 1,200 with a logo. Text in other languages uses more space, so the limit is lower. Shorter data makes a simpler code that is easier to scan.</p></details><details class="seo-q"><summary>Why does the WhatsApp QR code need a country code?</summary><p>WhatsApp links use the full international number. A number such as 0300 1234567 will not work, so write it as +92 300 1234567. The tool tells you if the country code is missing.</p></details><details class="seo-q"><summary>Is it safe to put a WiFi password in a QR code?</summary><p>Anyone who scans the code can read the password, so only share it with people you trust. The password is not sent to Ruvixsa; it stays in your browser.</p></details></div>
 </section>
 </main>
-<footer class="rx-f"><div class="rx-in2"><div class="rx-fg"><div class="rx-fb"><strong>Ruvixsa</strong><p>Free web tools for smarter optimization.</p></div><div class="rx-fc"><p class="rx-fh">Tools</p><a href="/schema-generator/">Schema Generator</a><a href="/qr-code-generator/">QR Code Generator</a><a href="/#tools">Crawl &amp; Index Control</a><a href="/meta-tag-generator/">SEO Meta Tag Generator</a><a href="/#tools">Image Compressor</a><a href="/#tools">Password Generator</a></div><div class="rx-fc"><p class="rx-fh">Explore</p><a href="https://digitalearnhubfast.blogspot.com" target="_blank" rel="noopener">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div><div class="rx-fc"><p class="rx-fh">Legal</p><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a></div></div><div class="rx-fl">© 2026 Ruvixsa. Free web tools.</div></div></footer>
-<script src="/qrcode.js"></script>
+<footer class="rx-f"><div class="rx-in2"><div class="rx-fg"><div class="rx-fb"><strong>Ruvixsa</strong><p>Free web tools for smarter optimization.</p></div><div class="rx-fc"><p class="rx-fh">Tools</p><a href="/schema-generator/">Schema Generator</a><a href="/qr-code-generator/">QR Code Generator</a><a href="/meta-tag-generator/">SEO Meta Tag Generator</a><a href="/open-graph-generator/">Open Graph Generator</a><a href="/keyword-density-checker/">Keyword Density Checker</a><a href="/crawl-index-control/">Crawl &amp; Index Control</a><a href="/code-minifier/">Code Minifier</a><a href="/image-compressor/">Image Compressor</a><a href="/password-generator/">Password Generator</a></div><div class="rx-fc"><p class="rx-fh">Explore</p><a href="https://digitalearnhubfast.blogspot.com" target="_blank" rel="noopener">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div><div class="rx-fc"><p class="rx-fh">Legal</p><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a></div></div><div class="rx-fl">© 2026 Ruvixsa. Free web tools.</div></div></footer>
+<script>
+(function(){
+  var paths=['qrcode.js','/qr-code-generator/qrcode.js','/qrcode.js'],i=0,tried=[];
+  function ok(){return !!(window.QRCode&&typeof window.QRCode.toCanvas==='function')}
+  function fail(){
+    var b=document.getElementById('qrMessage');
+    if(!b)return;
+    b.className='qr-message error';b.style.display='block';
+    b.textContent='qrcode.js could not be loaded. Checked: '+tried.join(' | ')+
+      '. Put qrcode.js in the same folder as this page (the soldair/node-qrcode browser build, which has QRCode.toCanvas).';
+  }
+  function next(){
+    if(ok())return;
+    if(i>=paths.length){fail();return}
+    var p=paths[i++],s=document.createElement('script');
+    s.src=p;s.async=false;
+    s.onload=function(){tried.push(p+' → loaded');next()};
+    s.onerror=function(){tried.push(p+' → missing');next()};
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
 <script>
 // QR Code Generator Script
 
@@ -451,6 +471,7 @@ function updateWifiPasswordState() {
 /* Form mein kuch bhi badle to purana QR aur purana message hat jaye (taake purana QR naye data ka na lage) */
 const qrContainer = document.querySelector('.qr-generator-container');
 function onFormEdited(e) {
+  if (e.target && e.target.closest && e.target.closest('.dt-box')) return;   // Design Test ke controls QR ko nahi mitate
   if (e.target && e.target.id === 'logoInput') return;   // logo ka kaam handleFile khud karta hai
   if (e.target && e.target.id === 'wifiEncryption') updateWifiPasswordState();
   clearResult();
