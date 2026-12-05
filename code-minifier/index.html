@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Code Minifier: HTML, CSS, JavaScript and JSON | Ruvixsa</title>
+<meta name="description" content="Free online HTML, CSS, JavaScript and JSON minifier. See real size, gzip and deflate savings, with optional source maps. Runs i sign-up and no upload.">
+<link rel="canonical" href="https://ruvixsa.com/code-minifier/">
+<meta name="theme-color" content="#070914">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ruvixsa">
+<meta property="og:title" content="Free Code Minifier: HTML, CSS, JavaScript and JSON | Ruvixsa">
+<meta property="og:description" content="Free online HTML, CSS, JavaScript and JSON minifier. See real size, gzip and deflate savings, with optional source maps. Runs i sign-up and no upload.">
+<meta property="og:url" content="https://ruvixsa.com/code-minifier/">
+<meta property="og:image" content="https://ruvixsa.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Code Minifier: HTML, CSS, JavaScript and JSON | Ruvixsa">
+<meta name="twitter:description" content="Free online HTML, CSS, JavaScript and JSON minifier. See real size, gzip and deflate savings, with optional source maps. Runs i sign-up and no upload.">
+<meta name="twitter:image" content="https://ruvixsa.com/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://ruvixsa.com/code-minifier/#app", "name": "Ruvixsa Code Minifier", "url": "https://ruvixsa.com/code-minifier/", "description": "Free online HTML, CSS, JavaScript and JSON minifier. See real size, gzip and deflate savings, with optional source maps. Runs i sign-up and no upload.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web-based)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@type": "Organization", "name": "Ruvixsa", "url": "https://ruvixsa.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ruvixsa.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://ruvixsa.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Code Minifier", "item": "https://ruvixsa.com/code-minifier/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my code uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Minifying runs in your browser. The libraries are files on this site, and your code is not sent anywhere."}}, {"@type": "Question", "name": "What does Safe mode do?", "acceptedAnswer": {"@type": "Answer", "text": "It sets aside Blogger tags such as b:if and data: tags, PHP blocks, template braces and CDATA before minifying, then puts them back. The CSS inside b:skin is minified separately, and Template Designer comments (Variable and Group) and $(...) variables are kept as they are. It now applies to CSS and JavaScript too, and to Beautify. In JavaScript, $(...) is left alone because it is usually jQuery. It only protects the patterns it recognises, so test the result and keep a backup."}}, {"@type": "Question", "name": "Can minifying break my code?", "acceptedAnswer": {"@type": "Answer", "text": "It can, especially with unusual templates or JavaScript that depends on variable names. Turn off the name-shortening option if something stops working, and always test the output."}}, {"@type": "Question", "name": "Does this improve my Google ranking?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. Smaller files can help a page load faster, but rankings depend on many other things, and nobody can promise a result."}}]}]}</script>
+<script>try{var d=document.documentElement,t=null;try{t=localStorage.getItem("rvt")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";d.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+/* ====== RUVIXSA THEME TOKENS ====== */
+:root,[data-theme="dark"]{
+  --page:#070914; --card:#0e1120; --line:#222741; --text:#f4f6fb; --muted:#b3bad0;
+  --teal:#2dd4bf; --violet:#8b7cf6; --blue:#5aa8e0;
+  --accent:#8b7cf6;
+  --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --soft:#151a31; --btn-text:#071018; --code-bg:#05070f; --shadow:0 20px 60px rgba(0,0,0,.25); --code-text:#e2e8f0;
+  --warn-bg:rgba(251,191,36,.08); --warn-line:rgba(251,191,36,.35);
+  --phone:#2a3050; --track:#222741;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --page:#f6f7fb; --card:#ffffff; --line:#e0e4f0; --text:#12152a; --muted:#4a5474;
+  --teal:#0d9488; --violet:#6d5ef0; --blue:#2b7fc0;
+  --accent:#5b4bd5; /* andaza: light mein violet text ke liye gehra */
+  --good:#15803d; --warn:#b45309; --bad:#b91c1c;
+  --soft:#f1f3fa; --btn-text:#071018; --code-bg:#1e293b; --shadow:0 18px 50px rgba(31,41,55,.10); --code-text:#e2e8f0;
+  --warn-bg:#fff7e0; --warn-line:#f0c75e;
+  --phone:#1a1a1a; --track:#e0e4f0;
+  color-scheme:light;
+}
+:root{
+  --grad:linear-gradient(90deg,var(--violet),var(--blue),var(--teal));
+  --grad-anim:linear-gradient(90deg,var(--violet),var(--blue),var(--teal),var(--violet));
+  --btn-grad:linear-gradient(135deg,#8b7cf6,#2dd4bf);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(800px 380px at 85% -5%,rgba(45,212,191,.13),transparent),radial-gradient(700px 380px at 0 10%,rgba(139,124,246,.12),transparent),var(--page);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;transition:background .25s,color .25s}
+.tool-wrap{max-width:1160px;margin:0 auto;padding:28px 18px 60px}
+@media(max-width:520px){.tool-wrap{padding:14px 10px 40px}}
+
+/* ====== HERO (H1) + ASLI MATN (Schema tool jaisa dhancha) ====== */
+.hero{text-align:center;padding:25px 10px 25px}
+.badge{display:inline-block;background:rgba(45,212,191,.12);color:var(--teal);border:1px solid rgba(45,212,191,.3);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:800;margin-bottom:13px}
+h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px;letter-spacing:-1.5px;line-height:1.15;color:var(--text)}
+h1 em,.seo h2{font-style:normal;background:var(--grad-anim);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:rxsh 6s linear infinite}
+@keyframes rxsh{to{background-position:300% 0}}
+@media (prefers-reduced-motion:reduce){h1 em,.seo h2{animation:none}}
+.hero p{max-width:760px;margin:auto;color:var(--muted);line-height:1.65}
+.seo{margin-top:30px}
+.seo-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:16px}
+.seo h2{margin:0 0 12px;font-size:24px;width:fit-content;max-width:100%}
+.seo p,.seo li{color:var(--muted);line-height:1.65;font-size:15px}
+.seo p{margin:0 0 12px}
+.seo ol,.seo ul{margin:0;padding-left:22px}
+.seo li{margin:8px 0}
+.seo b{color:var(--text)}
+.seo-q{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--soft)}
+.seo-q summary{cursor:pointer;padding:14px;font-weight:700;color:var(--text)}
+.seo-q p{padding:0 14px 14px;margin:0}
+.seo-note{margin-top:16px!important;font-size:13px!important}
+
+
+/* ====== CRAWL & INDEX CONTROL ====== */
+.cc{max-width:980px;margin:0 auto}
+.cc-sec{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px;margin-bottom:20px;color:var(--text)}
+.cc-sec h2{margin:0 0 6px;font-size:21px;color:var(--text)}
+.cc-lead{margin:0 0 16px;font-size:14px;color:var(--muted);line-height:1.6}
+.cc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cc-row label,.cc label.cc-l{font-weight:600;color:var(--text);font-size:14px}
+.cc input[type="text"],.cc input[type="number"],.cc select,.cc textarea{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--page);color:var(--text);font-family:inherit;font-size:14.5px}
+.cc input:focus,.cc select:focus,.cc textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.12)}
+.cc input::placeholder,.cc textarea::placeholder{color:var(--muted);opacity:.8}
+.cc textarea{min-height:140px;resize:vertical;line-height:1.5;font-family:'Courier New',monospace;font-size:13.5px}
+.cc-btns{display:flex;gap:8px;flex-wrap:wrap}
+.cc-btn{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.cc-btn:hover{border-color:var(--teal)}
+.cc-btn.primary{background:var(--btn-grad);color:var(--btn-text);border:0}
+.cc-rule{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.6fr) auto;gap:8px;margin-bottom:8px;align-items:center}
+@media(max-width:640px){.cc-rule{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cc-rule input[type="text"]{grid-column:1/3}}
+.cc-x{padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--bad);border-radius:8px;cursor:pointer;font-size:13px}
+.cc-code{margin:0;padding:14px;background:var(--code-bg);color:var(--code-text);border-radius:12px;border:1px solid var(--line);font-family:'Courier New',monospace;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:break-word;max-height:340px;overflow:auto}
+.cc-meta{font-size:12.5px;color:var(--muted);line-height:1.55}
+.cc-warns{margin:0 0 12px;padding:10px 12px 10px 28px;border-radius:8px;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line);font-size:13px;line-height:1.5}
+.cc-warns[hidden],.cc-out[hidden],.cc-toast[hidden]{display:none}
+.cc-sub{margin:20px 0 8px;font-size:16px;font-weight:700;color:var(--text)}
+.cc-out{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--page);padding:12px 14px;font-size:14px;line-height:1.55}
+.cc-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cc-item:last-child{border-bottom:0}
+.cc-tag{flex:none;align-self:flex-start;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid var(--line);color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.cc-tag.error,.cc-tag.bad{color:var(--bad);border-color:var(--bad)}
+.cc-tag.warn{color:var(--warn);border-color:var(--warn)}
+.cc-tag.ok,.cc-tag.good{color:var(--good);border-color:var(--good)}
+.cc-tag.info{color:var(--teal);border-color:var(--teal)}
+.cc-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.cc-table th{text-align:left;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+.cc-table td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text)}
+.cc-tw{overflow-x:auto}
+.cc-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:640px){.cc-grid2{grid-template-columns:minmax(0,1fr)}}
+.cc-check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text);cursor:pointer;width:-moz-fit-content;width:fit-content;max-width:100%}
+.cc-check input{width:18px;height:18px;accent-color:var(--violet);flex:none;cursor:pointer}
+.cc-check select{cursor:pointer}
+.cc-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--card);color:var(--text);border:1px solid var(--teal);padding:10px 16px;border-radius:10px;font-size:13.5px;z-index:50;box-shadow:var(--shadow);max-width:92vw}
+.seo table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}
+.seo th{text-align:left;color:var(--text);font-weight:700;padding:9px 10px;border-bottom:1px solid var(--line)}
+.seo td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--muted)}
+.seo .tw{overflow-x:auto}
+
+/* ====== RUVIXSA HEADER / FOOTER ====== */
+.rx-h,.rx-f{--rb:#070914;--rl:#222741;--rt:#f4f6fb;--rm:#b3bad0;--rg:#2dd4bf;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html[data-theme="light"] .rx-h,html[data-theme="light"] .rx-f{--rb:#f6f7fb;--rl:#e0e4f0;--rt:#12152a;--rm:#4a5474;--rg:#0d9488}
+.rx-h{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--rl);background:var(--rb);background:color-mix(in srgb,var(--rb) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.rx-in{max-width:1160px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
+.rx-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--rt);text-decoration:none}
+.rx-logo svg{width:38px;height:38px}
+.rx-links{display:flex;align-items:center}
+.rx-links a{color:var(--rm);text-decoration:none;font-size:15px;margin-left:18px}
+.rx-links a:hover{color:var(--rt)}
+#rxtg{width:36px;height:36px;margin-left:14px;border-radius:50%;border:1px solid var(--rl);background:transparent;color:var(--rm);display:grid;place-items:center;cursor:pointer;padding:0}
+#rxtg:hover{color:var(--rg);border-color:var(--rg)}
+#rxtg svg{width:17px;height:17px}
+html[data-theme="dark"] #rxtg .moon{display:none}
+html[data-theme="light"] #rxtg .sun{display:none}
+.rx-f{border-top:1px solid var(--rl);background:var(--rb);color:var(--rm);font-size:14px;margin-top:40px}
+.rx-in2{max-width:1160px;margin:0 auto;padding:32px 18px 36px}
+.rx-fg{display:grid;gap:26px 20px;grid-template-columns:1fr 1fr}
+.rx-fb{grid-column:1/-1}
+@media(min-width:720px){.rx-fg{grid-template-columns:1.5fr 1fr 1fr 1fr}.rx-fb{grid-column:auto}}
+.rx-fb strong{font-size:18px;color:var(--rt)}
+.rx-fb p{margin:6px 0 0;max-width:260px}
+.rx-fh{margin:0 0 8px;font-weight:700;color:var(--rt);font-size:14px}
+.rx-fc a{display:block;color:var(--rm);text-decoration:none;padding:4px 0}
+.rx-fc a:hover{color:var(--rg)}
+.rx-fl{margin-top:28px;padding-top:18px;border-top:1px solid var(--rl);font-size:13px}
+.mn-in{background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px}
+.mn-ta{width:100%;box-sizing:border-box;font-family:'Courier New',monospace;line-height:1.5;border-radius:12px;padding:12px;resize:vertical;min-height:160px}
+.mn-ta:focus,.mn-in:focus{outline:2px solid var(--teal);outline-offset:1px}
+.mn-ta.drag{border-color:var(--teal)}
+@media(max-width:640px){.cc-grid2{grid-template-columns:1fr}}
+.mn-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.mn-pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0 0;font:12px/1.5 'Courier New',monospace;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;color:var(--text)}
+</style>
+</head>
+<body>
+<header class="rx-h"><div class="rx-in"><a class="rx-logo" href="/"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="rxbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1740"/><stop offset="1" stop-color="#0a2a33"/></linearGradient><linearGradient id="rxlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7cf6"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="18" fill="url(#rxbg)" stroke="#2c3158"/><path d="M22 47V17h11a9.5 9.5 0 0 1 0 19H22" stroke="#fff" stroke-width="6"/><path d="M34 37l11 11" stroke="url(#rxlg)" stroke-width="6"/><path d="M47 14l1.6 3.9L52.5 19.5l-3.9 1.6L47 25l-1.6-3.9L41.5 19.5l3.9-1.6z" fill="#2dd4bf"/></svg>Ruvixsa</a><div class="rx-links"><a href="/#tools">Tools</a><a href="/#about">About</a><button id="rxtg" type="button" aria-label="Switch between light and dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header>
+<main class="tool-wrap">
+<header class="hero"><span class="badge">FREE PUBLIC TOOL</span><h1>Free Code <em>Minifier</em></h1><p>Minify HTML, CSS, JavaScript and JSON in your browser. See the real size before and after, including gzip and deflate. Your code is never uploaded.</p></header>
+<div class="cc">
+<div class="cc-sec"><h2>Minify your code</h2><p class="cc-lead">Paste code or drop a file. The language is detected for you, or you can choose it.</p>
+<div class="cc-row"><label class="cc-l" for="src">Your code</label><div class="cc-btns"><select id="lang" class="mn-in" aria-label="Language"><option value="auto">Auto-detect</option><option value="html">HTML</option><option value="css">CSS</option><option value="js">JavaScript</option><option value="json">JSON</option></select><button type="button" class="cc-btn" id="bUp">Upload file</button><button type="button" class="cc-btn" id="bClr">Clear</button><input type="file" id="fUp" class="mn-file" multiple></div></div>
+<textarea id="src" class="mn-in mn-ta" rows="12" spellcheck="false" placeholder="Paste HTML, CSS, JavaScript or JSON here, or drop files on this box."></textarea>
+<div class="cc-btns" style="margin-top:10px;align-items:center"><span class="cc-meta">Try a sample:</span><button type="button" class="cc-btn" data-s="js">JS</button><button type="button" class="cc-btn" data-s="css">CSS</button><button type="button" class="cc-btn" data-s="html">HTML</button></div>
+<div class="cc-grid2" style="margin-top:14px">
+<label class="cc-check"><input type="checkbox" id="oSafe" checked> Safe mode: protect Blogger, PHP and template tags</label>
+<label class="cc-check"><input type="checkbox" id="oLic" checked> Keep license comments (/*! ... */)</label>
+<label class="cc-check"><input type="checkbox" id="oMangle" checked> JavaScript: shorten local variable names</label>
+<label class="cc-check"><input type="checkbox" id="oCons"> JavaScript: remove console.* calls</label></div>
+<div class="cc-grid2" style="margin-top:10px">
+<label class="cc-check" style="gap:8px">Level <select id="oLevel" class="mn-in" style="width:auto"><option value="conservative">Conservative</option><option value="normal" selected>Normal</option><option value="aggressive">Aggressive</option></select></label>
+<label class="cc-check" style="gap:8px">JS target <select id="oEcma" class="mn-in" style="width:auto"><option value="0" selected>As written</option><option value="5">ES5</option><option value="2015">ES2015</option><option value="2020">ES2020</option><option value="2022">ES2022</option></select></label>
+<label class="cc-check"><input type="checkbox" id="oKeepFn"> Keep function names</label>
+<label class="cc-check"><input type="checkbox" id="oKeepCls"> Keep class names</label>
+<label class="cc-check"><input type="checkbox" id="oDbg" checked> Remove debugger statements</label>
+<label class="cc-check"><input type="checkbox" id="oRestr" checked> CSS: restructure rules</label>
+<label class="cc-check"><input type="checkbox" id="oDeep" checked> HTML: deep clean</label>
+<label class="cc-check"><input type="checkbox" id="oMap"> Generate source map (JS / CSS)</label></div>
+<p class="cc-meta" style="margin-top:8px">Aggressive can break code that depends on names or evaluation order. Keep function and class names when your code reads <b>fn.name</b>. The source map is a separate <b>.map</b> file.</p>
+<div class="cc-btns" style="margin-top:14px"><button type="button" class="cc-btn primary" id="bGo">Minify</button><button type="button" class="cc-btn" id="bBeau">Beautify</button><button type="button" class="cc-btn" id="bUndo" hidden>Undo last change</button></div>
+<p class="cc-meta" style="margin-top:10px">Beautify only fixes the layout. Names shortened and comments removed by Minify do not come back, and in HTML new line breaks can change the spacing of inline text, so check the result.</p>
+<p class="cc-meta" style="margin-top:10px">Everything runs in your browser. Nothing you paste is sent to Ruvixsa or saved. For HTML, CSS and JavaScript the minifier libraries load from this site, only when you first use Minify, Beautify or Run and compare. JSON uses your browser's own built-in engine, so it needs no library at all.</p></div>
+<div class="cc-sec" id="res" hidden><h2>Result</h2>
+<div class="cc-out" id="err" hidden></div>
+<div id="ok"><div class="cc-tw"><table class="cc-table"><thead><tr><th></th><th>Original</th><th>Minified</th><th>Saved</th></tr></thead><tbody><tr><td>Size</td><td id="s1"></td><td id="s2"></td><td id="s3"></td></tr><tr><td>Gzip size</td><td id="g1"></td><td id="g2"></td><td id="g3"></td></tr><tr><td>Deflate size</td><td id="d1"></td><td id="d2"></td><td id="d3"></td></tr></tbody></table></div>
+<p class="cc-meta" id="note"></p>
+<div class="cc-row" style="margin-top:14px"><label class="cc-l" for="out">Minified code</label><div class="cc-btns"><button type="button" class="cc-btn primary" id="bCopy">Copy</button><button type="button" class="cc-btn" id="bDl">Download</button><button type="button" class="cc-btn" id="bUse" title="Move this result into the input box so you can edit or beautify it">Use as input</button><button type="button" class="cc-btn" id="bMap" hidden>Download .map</button></div></div>
+<textarea id="out" class="mn-in mn-ta" rows="10" spellcheck="false" readonly></textarea>
+<div id="pv" hidden><div class="cc-row" style="margin-top:18px"><span class="cc-l">Preview</span><div class="cc-btns"><button type="button" class="cc-btn primary" id="tO">Original</button><button type="button" class="cc-btn" id="tM">Minified</button></div></div>
+<p class="cc-meta" id="pvl"></p><iframe id="pvf" sandbox title="Preview" style="width:100%;height:380px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
+<label class="cc-check" style="margin-top:8px"><input type="checkbox" id="oPS"> Allow scripts in preview (HTML only)</label>
+<p class="cc-meta">The preview is sandboxed and cannot read this page or your files, but scripts running in it <b>can still make network requests</b>. Only allow scripts for code you wrote or trust.</p></div>
+<div id="rc" hidden><div class="cc-row" style="margin-top:18px"><span class="cc-l">Compare output (JavaScript)</span><div class="cc-btns"><button type="button" class="cc-btn primary" id="bRun">Run and compare</button></div></div>
+<p class="cc-meta">Runs the original and the minified code separately in an isolated sandbox with no network access. It waits 0.6 seconds for the output and stops anything that runs longer than 3 seconds. Run only code you wrote or trust. Same output does not prove the code is correct. Code that uses random values, the date, or page elements (document.*) can differ or fail.</p>
+<div id="rcv" hidden style="margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-weight:600"></div>
+<div class="cc-grid2" id="rcg" hidden><div><span class="cc-l">Original output</span><pre id="rO" class="mn-pre"></pre></div><div><span class="cc-l">Minified output</span><pre id="rM" class="mn-pre"></pre></div></div></div></div></div>
+</div>
+<section class="seo">
+<div class="seo-card"><h2>What this tool does</h2><p>Minifying removes characters a browser does not need, such as extra spaces, line breaks and comments, so the file is smaller. HTML uses html-minifier-terser, CSS uses csso, and JavaScript uses Terser. JSON is parsed and re-serialised with your browser's own JSON engine, so no extra library is needed for it. Beautify uses js-beautify for HTML, CSS and JavaScript, and the same built-in JSON engine for JSON. These are established open-source libraries. Their licenses are listed in <a href="/code-minifier-licenses.txt" style="color:var(--teal)">this file</a>.</p><p>A smaller file can download faster, but the effect on your page depends on your hosting, your network and your other resources. Test your real page before and after.</p></div>
+<div class="seo-card"><h2>How to use it</h2><ol><li><b>Paste or upload</b> your HTML, CSS, JavaScript or JSON. Several files at once are joined in list order.</li><li><b>Choose options</b> or keep the defaults.</li><li><b>Press Minify</b>, check the size table, then copy or download the result.</li></ol><p class="seo-note">Always keep a backup of your original file, and test the minified version before you publish it.</p></div>
+<div class="seo-card"><h2>Frequently asked questions</h2>
+<details class="seo-q"><summary>Is my code uploaded?</summary><p>No. Minifying runs in your browser. The libraries are files on this site, and your code is not sent anywhere.</p></details>
+<details class="seo-q"><summary>What does Safe mode do?</summary><p>It sets aside Blogger tags such as b:if and data: tags, PHP blocks, template braces and CDATA before minifying, then puts them back. The CSS inside b:skin is minified separately, and Template Designer comments (Variable and Group) and $(...) variables are kept as they are. It now applies to CSS and JavaScript too, and to Beautify. In JavaScript, $(...) is left alone because it is usually jQuery. It only protects the patterns it recognises, so test the result and keep a backup.</p></details>
+<details class="seo-q"><summary>Can minifying break my code?</summary><p>It can, especially with unusual templates or JavaScript that depends on variable names. Turn off the name-shortening option if something stops working, and always test the output.</p></details>
+<details class="seo-q"><summary>Does this improve my Google ranking?</summary><p>Not by itself. Smaller files can help a page load faster, but rankings depend on many other things, and nobody can promise a result.</p></details></div>
+</section></main>
+
+<footer class="rx-f"><div class="rx-in2"><div class="rx-fg"><div class="rx-fb"><strong>Ruvixsa</strong><p>Free web tools for smarter optimization.</p></div><div class="rx-fc"><p class="rx-fh">Tools</p><a href="/schema-generator/">Schema Generator</a><a href="/qr-code-generator/">QR Code Generator</a><a href="/meta-tag-generator/">SEO Meta Tag Generator</a><a href="/open-graph-generator/">Open Graph Generator</a><a href="/keyword-density-checker/">Keyword Density Checker</a><a href="/crawl-index-control/">Crawl &amp; Index Control</a><a href="/image-compressor/">Image Compressor</a><a href="/password-generator/">Password Generator</a></div><div class="rx-fc"><p class="rx-fh">Explore</p><a href="https://digitalearnhubfast.blogspot.com" target="_blank" rel="noopener">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div><div class="rx-fc"><p class="rx-fh">Legal</p><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a></div></div><div class="rx-fl">© 2026 Ruvixsa. Free web tools.</div></div></footer>
+<script>
+(function(){'use strict';
+var $=function(i){return document.getElementById(i)},loaded={},dl={html:'text/html',css:'text/css',js:'text/javascript',json:'application/json'};
+var LIBFILE={terser:'terser.min.js',csso:'csso.js',html:'htmlminifier.min.js',beaut:'beautifier.min.js'},LIBGLOBAL={terser:'Terser',csso:'csso',html:'HTMLMinifier',beaut:'beautifier'};
+function libPaths(f){var out=[];try{out.push(new URL(f,document.baseURI).href)}catch(e){out.push(f)}if(location.protocol!=='file:'){var r=location.origin+'/'+f;if(out.indexOf(r)<0)out.push(r)}return out}
+function libTag(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.async=true;s.onload=function(){ok()};s.onerror=function(){s.remove();no(new Error(u))};document.head.appendChild(s)})}
+function lib(n){if(loaded[n])return loaded[n];var f=LIBFILE[n],g=LIBGLOBAL[n];return loaded[n]=(async function(){var urls=libPaths(f);for(var i=0;i<urls.length;i++){try{await libTag(urls[i]);if(window[g])return}catch(e){}}delete loaded[n];throw new Error('Could not load the '+n+' library. Looked for '+f+' next to this page'+(location.protocol==='file:'?'':' and at the site root')+'. Put that file in one of those places and reload.')})()}
+function detect(t){var s=t.trim(),m;while((m=/^\/\*[\s\S]*?\*\/\s*/.exec(s)))s=s.slice(m[0].length);
+ if(/^(<!doctype|<\w|<!--)/i.test(s))return'html';
+ if(/^[\[{]/.test(s)){try{JSON.parse(s);return'json'}catch(e){}}
+ if(/^\s*@(import|charset|media|supports|keyframes|font-face|layer|namespace|page|container)\b/i.test(s))return'css';
+ if(/\b(function|=>|const |let |var |import |export |require\(|module\.exports)/.test(s))return'js';
+ if(/^\s*(?:[.#]?[-\w]+|\*|:[-\w]+|\[[^\]]*\])[^{}]*\{[^{}]*[-\w]+\s*:/.test(s))return'css';
+ if(/\{[^{}]*[-\w]+\s*:[^{}]*;/.test(s))return'css';
+ return'js'}
+var PROT=[/<b:skin[\s\S]*?<\/b:skin>/gi,/<!\[CDATA\[[\s\S]*?\]\]>/g,/<\?[\s\S]*?\?>/g,/<%[\s\S]*?%>/g,/\{\{[\s\S]*?\}\}/g,/<!--\[if[\s\S]*?<!\[endif\]-->/gi,/<\/?(?:b|data):[^>]*>/gi];
+var PROTC=[/\$\([^)]*\)/g,/<!\[CDATA\[[\s\S]*?\]\]>/g,/<\?[\s\S]*?\?>/g,/<%[\s\S]*?%>/g,/\{\{[\s\S]*?\}\}/g];
+var PROTJ=[/<\?[\s\S]*?\?>/g,/<%[\s\S]*?%>/g,/\{\{[\s\S]*?\}\}/g];
+function guardWith(t,list){var a=[];list.forEach(function(r){r.lastIndex=0;t=t.replace(r,function(m){a.push(m);return'rvxtok'+(a.length-1)+'rvx'})});return{t:t,a:a}}
+function guard(t){return guardWith(t,PROT)}
+function unguard(t,a){for(var i=0;i<4;i++){var c=t;t=t.replace(/rvxtok(\d+)rvx/g,function(m,n){return a[n]});if(c===t)break}return t}
+var skinNote='';
+function skinCss(css,o){var keep=[],vars=[];css=css.replace(/\/\*[\s\S]*?\*\//g,function(c){if(/<(Variable|Group)\b/i.test(c)){keep.push(c);return'/*!rvxd'+(keep.length-1)+'*/'}return c});
+ if(!o.lic)css=css.replace(/\/\*!(?!rvxd)[\s\S]*?\*\//g,'');
+ css=css.replace(/\$\([^)]*\)/g,function(v){vars.push(v);return'rvxv'+(vars.length-1)+'rvx'});
+ var bad=0;csso.syntax.parse(css,{onParseError:function(){bad++}});if(bad)throw new Error('skin');
+ var r=csso.minify(css,{comments:'exclamation'}).css;
+ return r.replace(/\/\*!rvxd(\d+)\*\//g,function(m,i){return keep[i]}).replace(/rvxv(\d+)rvx/g,function(m,i){return vars[i]})}
+async function skinMin(src,o){skinNote='';var re=/(<b:skin[^>]*>\s*<!\[CDATA\[)([\s\S]*?)(\]\]>\s*<\/b:skin>)/gi,m,out='',last=0,ok=0,no=0;
+ while((m=re.exec(src))){out+=src.slice(last,m.index);try{out+=m[1]+skinCss(m[2],o)+m[3];ok++}catch(e){out+=m[0];no++}last=m.index+m[0].length}
+ out+=src.slice(last);if(ok)skinNote=' Blogger b:skin CSS was minified (Template Designer comments and $(...) variables kept).';if(no)skinNote+=' A b:skin block could not be parsed safely and was left unchanged.';return out}
+function bytes(s){return new TextEncoder().encode(s).length}
+function comp(s,f){try{if(typeof CompressionStream==='undefined')return Promise.resolve(null);var cs=new Blob([s]).stream().pipeThrough(new CompressionStream(f));return new Response(cs).arrayBuffer().then(function(b){return b.byteLength})}catch(e){return Promise.resolve(null)}}
+function gz(s){return comp(s,'gzip')}
+function df(s){return comp(s,'deflate')}
+function fmt(n){return n==null?'Not available':n<1024?n+' B':(n/1024).toFixed(n<10240?2:1)+' KB'}
+function pct(a,b){return a==null||b==null||!a?'-':(a>=b?(100*(a-b)/a).toFixed(1)+'%':'larger by '+(100*(b-a)/a).toFixed(1)+'%')}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function toast(m){var t=document.createElement('div');t.className='cc-toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},1800)}
+function hint(m){m=String(m);if(/colon is expected/i.test(m))return'A CSS property is probably missing its colon (:), or the line before it is missing a semicolon (;).';if(/CSS syntax|Identifier is expected|Semicolon|Curly|brace/i.test(m))return'In CSS this often means a missing } or ; or a stray character near this spot.';if(/unterminated|unexpected end|eof/i.test(m))return'Something may not be closed: check quotes, comments and brackets near this spot.';if(/punc|expected/i.test(m))return'Often a bracket, comma or semicolon is missing or extra just before this spot. Check the line above as well.';if(/Identifier is expected|CSS syntax/i.test(m))return'In CSS this often means a missing } or ; or a stray character near this spot.';return'Check this line and the one above it for a missing or extra character.'}
+function snip(src,line,col){var L=src.split('\n'),a=Math.max(1,line-2),z=Math.min(L.length,line+2),w=String(z).length,h='';for(var i=a;i<=z;i++){var n=String(i),t=L[i-1],c=null;while(n.length<w)n=' '+n;if(t.length>140){var st=Math.max(0,(i===line&&col!=null?col:0)-60);c=i===line&&col!=null?col-st+1:null;t=(st?'\u2026':'')+t.slice(st,st+120)+'\u2026'}else if(i===line)c=col;h+=(i===line?'<span style="background:rgba(248,113,113,.22);display:block">'+n+' | '+esc(t)+'</span>':n+' | '+esc(t)+'\n');if(i===line&&c!=null)h+=new Array(w+1).join(' ')+' | '+new Array(c+1).join(' ')+'^\n'}return h}
+function lineTop(ta,text){var m=document.createElement('div'),cs=getComputedStyle(ta);['fontFamily','fontSize','lineHeight','letterSpacing','tabSize','paddingTop','paddingBottom','paddingLeft','paddingRight','borderLeftWidth','borderRightWidth','boxSizing'].forEach(function(p){m.style[p]=cs[p]});m.style.cssText+=';position:absolute;visibility:hidden;top:-99999px;white-space:pre-wrap;word-wrap:break-word;width:'+ta.clientWidth+'px;box-sizing:border-box';m.textContent=text+'\u200b';document.body.appendChild(m);var h=m.scrollHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),lh=parseFloat(cs.lineHeight)||19;m.remove();return Math.max(0,h-lh)}
+function gotoLine(line){var ta=$('src'),L=ta.value.split('\n'),s=0;line=Math.max(1,Math.min(line,L.length));for(var i=0;i<line-1;i++)s+=L[i].length+1;ta.scrollIntoView({block:'center'});ta.focus({preventScroll:true});ta.setSelectionRange(s,s+L[line-1].length);ta.scrollTop=Math.max(0,lineTop(ta,ta.value.slice(0,s))-ta.clientHeight/3)}
+function showErr(msg,line,col,src){$('res').hidden=false;$('ok').hidden=true;var e=$('err'),has=line&&src;e.hidden=false;e.innerHTML='<div class="cc-item"><span class="cc-tag error">Error</span><div>'+esc(msg)+(line?'<br><span class="cc-meta">Line '+line+(col!=null?', column '+(col+1):'')+'</span>':'')+'</div></div>'+(has?'<pre class="mn-pre" style="margin-top:10px">'+snip(src,line,col)+'</pre><p class="cc-meta">Hint (a guess, not a certain answer): '+esc(hint(msg))+'</p><div class="cc-btns"><button type="button" class="cc-btn primary" id="bGoto">Go to line '+line+'</button></div>':'');if(has)$('bGoto').onclick=function(){gotoLine(line)}}
+var mapOut=null,mapName='',mapFail='';
+var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+function vlq(v){var s='',x=v<0?((-v)<<1)|1:(v<<1);do{var d=x&31;x>>>=5;if(x>0)d|=32;s+=B64[d]}while(x>0);return s}
+function MapGen(file,source,content){this.file=file;this.sources=[source];this.sourcesContent=[content];this.names=[];this._n=Object.create(null);this._m=[]}
+MapGen.prototype.add=function(gl,gc,ol,oc,nm){
+ if(gl==null||gc==null||ol==null||oc==null)return;
+ var ni=null;
+ if(nm){if(!(nm in this._n)){this._n[nm]=this.names.length;this.names.push(nm)}ni=this._n[nm]}
+ while(this._m.length<gl)this._m.push([]);
+ this._m[gl-1].push([gc,0,ol-1,oc,ni])};
+MapGen.prototype.toJSON=function(){
+ var pGc=0,pSi=0,pOl=0,pOc=0,pNi=0,rows=[];
+ for(var i=0;i<this._m.length;i++){
+  var row=(this._m[i]||[]).slice().sort(function(a,b){return a[0]-b[0]}),segs=[],last=-1;
+  for(var j=0;j<row.length;j++){var s=row[j];if(s[0]===last)continue;last=s[0];
+   var t=vlq(s[0]-pGc);pGc=s[0];
+   t+=vlq(s[1]-pSi);pSi=s[1];
+   t+=vlq(s[2]-pOl);pOl=s[2];
+   t+=vlq(s[3]-pOc);pOc=s[3];
+   if(s[4]!=null){t+=vlq(s[4]-pNi);pNi=s[4]}
+   segs.push(t)}
+  rows.push(segs.join(','));pGc=0}
+ return{version:3,file:this.file,sources:this.sources,sourcesContent:this.sourcesContent,names:this.names,mappings:rows.join(';')}};
+function jsCfg(o){var lv=o.level,c,m;
+ if(lv==='conservative')c={defaults:false,drop_console:o.cons,drop_debugger:o.dbg};
+ else if(lv==='aggressive')c={passes:3,unsafe:true,unsafe_comps:true,unsafe_math:true,drop_console:o.cons,drop_debugger:o.dbg};
+ else c={passes:1,drop_console:o.cons,drop_debugger:o.dbg};
+ if(!o.mangle)m=false;else{m={keep_fnames:o.keepFn,keep_classnames:o.keepCls};if(lv==='aggressive')m.toplevel=true}
+ var r={compress:c,mangle:m,format:{comments:o.lic?/^!|@license|@preserve/:false}};
+ if(o.ecma)r.ecma=o.ecma;
+ if(o.map)r.format.ast=true;
+ return r}
+async function run(src,lang,o){
+ mapOut=null;mapName='';mapFail='';
+ if(lang==='json'){var p;try{p=JSON.parse(src)}catch(e){var er=new Error('JSON is not valid: '+e.message),mm=/position (\d+)/.exec(e.message);if(mm){var up=src.slice(0,+mm[1]);er.line=up.split('\n').length;er.col=up.length-up.lastIndexOf('\n')-1}throw er}return JSON.stringify(p)}
+  if(lang==='js'){await lib('terser');var gj=o.safe?guardWith(src,PROTJ):{t:src,a:[]};var cfg=jsCfg(o),r;
+  try{r=await Terser.minify(gj.t,cfg)}
+  catch(e){if(!o.map)throw e;cfg.format.ast=false;r=await Terser.minify(gj.t,cfg)}
+  if(r.error)throw r.error;var code=unguard(r.code,gj.a);
+  if(o.map){
+   var done=false;
+   try{
+    if(r.ast&&typeof r.ast.print_to_string==='function'){
+     var mg=new MapGen('minified.min.js','original.js',gj.t);
+     var pf={comments:cfg.format.comments,source_map:{add:function(f,gl,gc,ol,oc,nm){mg.add(gl,gc,ol,oc,nm)}}};
+     if(cfg.ecma)pf.ecma=cfg.ecma;
+     var printed=r.ast.print_to_string(pf);
+     if(typeof printed==='string'&&mg._m.length){code=unguard(printed,gj.a);mapOut=JSON.stringify(mg.toJSON());mapName='minified.min.js.map';code+='\n//# sourceMappingURL='+mapName;done=true}
+    }
+   }catch(e){}
+   if(!done)mapFail='This Terser build did not expose a printable AST, so no source map was produced. The code itself is minified correctly.';
+  }
+  return code}
+ if(lang==='css'){await lib('csso');var gc=o.safe?guardWith(src,PROTC):{t:src,a:[]};var errs=[];csso.syntax.parse(gc.t,{positions:true,onParseError:function(e){errs.push(e)}});if(errs.length){var x=errs[0];var e2=new Error((x.parseError?x.message:'CSS syntax problem: '+x.message)+(gc.a.length?' (Line and column refer to the code after template tags were replaced.)':''));e2.line=x.line;e2.col=x.column-1;throw e2}
+    var co={comments:o.lic?'exclamation':false,restructure:o.restr};if(o.level==='aggressive')co.forceMediaMerge=true;
+  if(o.map){co.sourceMap=true;co.filename='original.css'}
+  var cr=csso.minify(gc.t,co),ccss=unguard(cr.css,gc.a);
+  if(o.map){try{if(cr.map){var mj=cr.map.toJSON();mj.file='minified.min.css';mapOut=JSON.stringify(mj);mapName='minified.min.css.map';ccss+='\n/*# sourceMappingURL='+mapName+' */'}else mapFail='CSSO returned no source map for this input.'}catch(e){mapFail='The CSS source map could not be serialised.'}}
+  return ccss}
+ await lib('html');skinNote='';if(o.safe&&/<b:skin/i.test(src)){await lib('csso');src=await skinMin(src,o)}var g=o.safe?guard(src):{t:src,a:[]};
+ var ho={collapseWhitespace:true,conservativeCollapse:false,removeComments:true,ignoreCustomComments:o.lic?[/^!/]:[],minifyCSS:true,minifyJS:{compress:{drop_console:o.cons,drop_debugger:o.dbg},mangle:o.mangle},decodeEntities:false,caseSensitive:true,keepClosingSlash:true};
+ if(o.deep){ho.collapseBooleanAttributes=true;ho.removeRedundantAttributes=true;ho.removeEmptyAttributes=true;ho.removeScriptTypeAttributes=true;ho.removeStyleLinkTypeAttributes=true;ho.sortAttributes=true;ho.sortClassName=true;ho.useShortDoctype=true;if(!(o.safe&&/<(?:b|data):/i.test(src)))ho.removeOptionalTags=true}
+ var h=await HTMLMinifier.minify(g.t,ho);return unguard(h,g.a)}
+var last={ext:'txt',text:'',src:'',lang:''};var cur='o',SAMPLE='<header><h1>Sample heading</h1><nav><a href="#">Home</a> <a href="#">About</a></nav></header><main><p class="note">A paragraph with <a href="#">a link</a> and <strong>bold text</strong>.</p><div class="card box"><h2>Card</h2><p>Text inside a card.</p><button>Button</button></div><ul><li>One</li><li>Two</li></ul><input type="text" placeholder="Input"></main>';
+function showPrev(w){cur=w||cur;var f=$('pvf'),css=last.lang==='css';$('pv').hidden=(last.lang==='js'||last.lang==='json');$('rc').hidden=last.lang!=='js';$('rcv').hidden=$('rcg').hidden=true;if(last.lang==='js')return;f.setAttribute('sandbox',$('oPS').checked&&last.lang==='html'?'allow-scripts':'');var c=cur==='o'?last.src:last.text;f.srcdoc=css?'<!DOCTYPE html><meta charset="utf-8"><style>'+c.replace(/<\/style/gi,'<\\/style')+'</style>'+SAMPLE:c;$('tO').className='cc-btn'+(cur==='o'?' primary':'');$('tM').className='cc-btn'+(cur==='m'?' primary':'');$('pvl').textContent='Showing: '+(cur==='o'?'Original':'Minified')+(css?'. CSS is shown on a sample page, so only matching elements change.':'')+(last.lang==='html'?'. Blogger and template tags are not rendered.':'')}
+
+var PRE='var L=[];function f(a){return a.map(function(x){try{if(typeof x==="string")return x;var j=JSON.stringify(x);return j===undefined?String(x):j}catch(_){return String(x)}}).join(" ")}["log","info","warn","error","debug"].forEach(function(k){console[k]=function(){L.push((k==="log"?"":k+": ")+f([].slice.call(arguments)))}});["fetch","XMLHttpRequest","WebSocket","importScripts","EventSource"].forEach(function(k){try{self[k]=undefined}catch(_){}});self.onerror=function(m){L.push("Error: "+m);return true};self.onunhandledrejection=function(e){L.push("Unhandled rejection: "+(e.reason&&e.reason.message||e.reason))};setTimeout(function(){postMessage({logs:L})},600);';
+var FRAME='<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' blob:; worker-src blob:"><script>var PRE='+JSON.stringify(PRE).replace(/</g,'\\u003c')+';onmessage=function(e){if(e.source!==parent)return;var w=new Worker(URL.createObjectURL(new Blob([PRE+"\\n"+e.data.code],{type:"text/javascript"})));w.onmessage=function(m){parent.postMessage({logs:m.data.logs},"*")};w.onerror=function(ev){ev.preventDefault();parent.postMessage({logs:["Error: "+ev.message+(ev.lineno>1?" (line "+(ev.lineno-1)+")":"")]},"*")}};<\/script>';
+function runIn(code){return new Promise(function(res){var f=document.createElement('iframe'),done=false;f.setAttribute('sandbox','allow-scripts');f.style.display='none';
+ function end(r){if(done)return;done=true;clearTimeout(t);window.removeEventListener('message',h);f.remove();res(r)}
+ function h(e){if(e.source===f.contentWindow&&e.data&&e.data.logs)end({logs:e.data.logs})}
+ var t=setTimeout(function(){end({logs:[],stopped:true})},3000);window.addEventListener('message',h);
+ f.onload=function(){f.contentWindow.postMessage({code:code},'*')};f.srcdoc=FRAME;document.body.appendChild(f)})}
+function rtxt(r){return r.stopped?'[Stopped: did not finish in 3 seconds]':r.logs.length?r.logs.join('\n'):'(no output)'}
+$('bRun').onclick=async function(){var b=$('bRun');b.disabled=true;b.textContent='Running...';
+ try{var a=await runIn(last.src),m=await runIn(last.text),v=$('rcv'),same=JSON.stringify(a)===JSON.stringify(m);
+  $('rO').textContent=rtxt(a);$('rM').textContent=rtxt(m);$('rcg').hidden=false;v.hidden=false;
+  if(a.stopped&&m.stopped){v.textContent='Both stopped after 3 seconds, so nothing could be compared.';v.style.color='#fbbf24'}
+  else if(same){v.textContent='Same output';v.style.color='#2dd4bf'}
+  else{v.textContent='Different output. Check the difference below before you use the minified code.';v.style.color='#f87171'}}
+ catch(e){toast('Could not run the comparison.')}
+ b.disabled=false;b.textContent='Run and compare'};
+$('tO').onclick=function(){showPrev('o')};$('tM').onclick=function(){showPrev('m')};$('oPS').onchange=function(){showPrev()};
+
+$('bGo').onclick=async function(){var src=$('src').value;if(!src.trim()){toast('Paste or upload some code first.');return}
+ var lang=$('lang').value==='auto'?detect(src):$('lang').value,b=$('bGo');b.disabled=true;b.textContent='Working...';
+ var o={safe:$('oSafe').checked,lic:$('oLic').checked,mangle:$('oMangle').checked,cons:$('oCons').checked,level:$('oLevel').value,ecma:+$('oEcma').value||0,keepFn:$('oKeepFn').checked,keepCls:$('oKeepCls').checked,dbg:$('oDbg').checked,restr:$('oRestr').checked,deep:$('oDeep').checked,map:$('oMap').checked};
+ try{var out=await run(src,lang,o);$('res').hidden=false;$('err').hidden=true;$('ok').hidden=false;$('out').value=out;last={ext:lang,text:out,lang:lang,src:src};showPrev('o');$('bMap').hidden=!mapOut;
+  var a=bytes(src),m=bytes(out),ga=await gz(src),gm=await gz(out),da=await df(src),dm=await df(out);
+  $('s1').textContent=fmt(a);$('s2').textContent=fmt(m);$('s3').textContent=pct(a,m);
+  $('g1').textContent=fmt(ga);$('g2').textContent=fmt(gm);$('g3').textContent=pct(ga,gm);
+  $('d1').textContent=fmt(da);$('d2').textContent=fmt(dm);$('d3').textContent=pct(da,dm);
+  var dt=detect(src),w2=($('lang').value!=='auto'&&dt!==lang)?' WARNING: you chose '+lang.toUpperCase()+' but this code looks like '+dt.toUpperCase()+'. Set the language to Auto-detect for a proper result.':'';
+  var mn=mapOut?' A source map was generated — download it and keep it beside the minified file.':'';
+  var gpat=lang==='js'?/<\?[\s\S]*?\?>|<%[\s\S]*?%>|\{\{[\s\S]*?\}\}/:lang==='css'?/\$\([^)]*\)|<!\[CDATA\[|<\?[\s\S]*?\?>|<%[\s\S]*?%>|\{\{[\s\S]*?\}\}/:/<(?:b|data):|<!\[CDATA\[|<\?[\s\S]*?\?>|<%[\s\S]*?%>|\{\{[\s\S]*?\}\}|<!--\[if/i;
+  if(mapOut&&o.safe&&gpat.test(src))mn+=' Safe mode replaced template tags before minifying, so map positions refer to that intermediate text.';
+  if(mapFail)mn+=' '+mapFail;;
+  $('note').textContent=(w2?w2+' ':'')+'Language used: '+lang.toUpperCase()+' ('+o.level+'). Sizes are measured in your browser and can differ from what your server sends. Brotli is not measurable in the browser, so it is not shown. Test the minified code before you publish it.'+(lang==='html'?skinNote:'')+mn;
+  $('res').scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(e){showErr(e&&e.message||String(e),e&&e.line,e&&e.col,src)}
+ b.disabled=false;b.textContent='Minify'};
+$('bMap').onclick=function(){if(!mapOut)return;var u=URL.createObjectURL(new Blob([mapOut],{type:'application/json;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=mapName||'minified.map';a.click();setTimeout(function(){URL.revokeObjectURL(u)},500)};
+$('bCopy').onclick=function(){var t=$('out').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Copied')},function(){$('out').select();document.execCommand('copy');toast('Copied')})};
+$('bDl').onclick=function(){var n='minified.min.'+last.ext,u=URL.createObjectURL(new Blob([last.text],{type:(dl[last.ext]||'text/plain')+';charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(function(){URL.revokeObjectURL(u)},500)};
+$('bClr').onclick=function(){$('src').value='';$('res').hidden=true;$('bUndo').hidden=true;prevSrc=[]};var prevSrc=[],SMP={js:'/*! Sample */\nfunction greet(name) {\n  // build a greeting\n  var message = "Hello, " + name;\n  console.log(message);\n  return message;\n}\ngreet("Ruvixsa");',css:'/*! Sample */\n.card {\n  margin: 0px 0px;\n  padding: 12px 12px;\n  background-color: #ffffff;\n}\n/* hover */\n.card:hover {\n  color: red;\n}',html:'<!DOCTYPE html>\n<html>\n<head>\n  <title>Sample</title>\n  <!-- style -->\n  <style>\n    body { margin: 0px; color: #000000; }\n  </style>\n</head>\n<body>\n  <h1>   Hello    World   </h1>\n  <p>This is   a sample.</p>\n</body>\n</html>'};
+$('bBeau').onclick=async function(){var src=$('src').value;if(!src.trim()){toast('Paste or upload some code first.');return}
+ var lang=$('lang').value==='auto'?detect(src):$('lang').value,b=this;b.disabled=true;
+    try{var out;
+  if(lang==='json'){out=JSON.stringify(JSON.parse(src),null,2)}
+  else{await lib('beaut');var gb=$('oSafe').checked?guardWith(src,lang==='css'?PROTC:lang==='js'?PROTJ:PROT):{t:src,a:[]};
+   var raw=beautifier[lang](gb.t,{indent_size:2,preserve_newlines:true,max_preserve_newlines:2});out=unguard(raw,gb.a)}
+  prevSrc.push(src);$('src').value=out;$('bUndo').hidden=false;toast('Beautified — the input box above was reformatted');
+  var t=$('src');t.scrollIntoView({behavior:'smooth',block:'center'});
+  t.style.borderColor='var(--teal)';t.style.boxShadow='0 0 0 3px rgba(45,212,191,.18)';
+  setTimeout(function(){t.style.borderColor='';t.style.boxShadow=''},900)}
+ catch(e){toast('Could not beautify this code.')}b.disabled=false};
+$('bUndo').onclick=function(){if(prevSrc.length){$('src').value=prevSrc.pop()}if(!prevSrc.length)this.hidden=true};
+$('bUse').onclick=function(){var t=$('out').value;if(!t){toast('Nothing to send yet.');return}
+ prevSrc.push($('src').value);$('src').value=t;$('bUndo').hidden=false;
+ if(last.lang)$('lang').value=last.lang;
+ var s=$('src');s.scrollIntoView({behavior:'smooth',block:'center'});
+ s.style.borderColor='var(--teal)';s.style.boxShadow='0 0 0 3px rgba(45,212,191,.18)';
+ setTimeout(function(){s.style.borderColor='';s.style.boxShadow=''},900);
+ s.focus();toast('Result moved to the input box — now press Beautify')};
+Array.prototype.forEach.call(document.querySelectorAll('[data-s]'),function(b){b.onclick=function(){$('src').value=SMP[b.getAttribute('data-s')];$('lang').value='auto';$('res').hidden=true;$('bUndo').hidden=true;prevSrc=[]}});
+
+function readF(f){if(!f)return;if(f.size>5242880){toast('File is larger than 5 MB.');return}var r=new FileReader();r.onload=function(){$('src').value=r.result;var x=(f.name.split('.').pop()||'').toLowerCase();$('lang').value={html:'html',htm:'html',xml:'html',css:'css',js:'js',mjs:'js'}[x]||'auto'};r.readAsText(f)}
+function readMany(fs){if(!fs||!fs.length)return;if(fs.length===1){readF(fs[0]);return}
+ var arr=[].slice.call(fs),total=0,i;for(i=0;i<arr.length;i++)total+=arr[i].size;
+ if(total>5242880){toast('Those files together are larger than 5 MB.');return}
+ var done=0,parts=new Array(arr.length),exts={};
+ arr.forEach(function(f,n){var r=new FileReader();r.onload=function(){parts[n]=r.result;exts[(f.name.split('.').pop()||'').toLowerCase()]=1;
+  if(++done===arr.length){var k=Object.keys(exts),lg=k.length===1?({html:'html',htm:'html',xml:'html',css:'css',js:'js',mjs:'js',json:'json'}[k[0]]||'auto'):'auto';
+   $('src').value=parts.join(lg==='js'?'\n;\n':'\n');$('lang').value=lg;toast(arr.length+' files joined in list order')}};r.readAsText(f)})}
+$('fUp').onchange=function(){readMany(this.files);this.value=''};
+$('bUp').onclick=function(){$('fUp').click()};
+var ta=$('src');['dragenter','dragover'].forEach(function(v){ta.addEventListener(v,function(e){e.preventDefault();ta.classList.add('drag')})});['dragleave','drop'].forEach(function(v){ta.addEventListener(v,function(e){e.preventDefault();ta.classList.remove('drag')})});ta.addEventListener('drop',function(e){readMany(e.dataTransfer.files)});
+})();
+</script>
+<script>
+document.getElementById("rxtg").addEventListener("click",function(){var d=document.documentElement,n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("rvt",n)}catch(e){}});
+document.querySelectorAll('.rx-f a[href="#"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault()})});
+</script>
+<script>
+(function(){
+  var mg=document.getElementById('oMangle'), lv=document.getElementById('oLevel');
+  if(!mg||!lv) return;
+  var lab=mg.closest('label'); if(!lab) return;
+  var hint=document.getElementById('mgNote');
+  if(!hint){
+    for(var i=0;i<lab.childNodes.length;i++){
+      var n=lab.childNodes[i];
+      if(n.nodeType===3 && n.textContent.trim()){ n.textContent=' JavaScript: shorten variable names '; break; }
+    }
+    hint=document.createElement('span');
+    hint.id='mgNote'; hint.className='cc-meta';
+    lab.appendChild(hint);
+  }
+  function upd(){ hint.textContent = lv.value==='aggressive' ? '(includes top-level names)' : '(local names only)'; }
+  lv.addEventListener('change',upd); upd();
+})();
+</script>
+<script>
+(function(){
+  var src=document.getElementById('src'),
+      undo=document.getElementById('bUndo'),
+      beau=document.getElementById('bBeau'),
+      use=document.getElementById('bUse');
+  if(!src||!undo) return;
+  var labels=[];
+  function paint(){ undo.textContent = labels.length ? labels[labels.length-1] : 'Undo last change'; }
+  function wrap(btn,label){
+    if(!btn||!btn.onclick) return;
+    var orig=btn.onclick;
+    btn.onclick=function(){
+      var before=src.value;
+      var out=orig.apply(this,arguments);
+      Promise.resolve(out).then(function(){
+        if(src.value!==before){ labels.push(label); paint(); }
+      });
+      return out;
+    };
+  }
+  wrap(beau,'Undo beautify');
+  wrap(use,'Undo move to input');
+  if(undo.onclick){
+    var ou=undo.onclick;
+    undo.onclick=function(){
+      var r=ou.apply(this,arguments);
+      if(labels.length) labels.pop();
+      paint();
+      return r;
+    };
+  }
+  paint();
+})();
+</script>
+</body>
+</html>
